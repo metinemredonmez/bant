@@ -150,6 +150,24 @@ def test_one_sentence_coach_introduction(language: str, good: str, bad: str) -> 
 
 
 @pytest.mark.parametrize(
+    ("language", "text"),
+    [
+        ("tr", "Merhaba, ben Deniz. Ben Deniz."),
+        ("en", "Hello, I am Deniz. I'm Deniz."),
+    ],
+)
+def test_repeated_introduction_without_greeting(language: str, text: str) -> None:
+    assert lint_introduction(text, "s1", language, "Deniz", first=True)
+
+
+@pytest.mark.parametrize(
+    ("language", "text"), [("tr", "T.C. yazma."), ("en", "Do not write U.S. here.")]
+)
+def test_initialisms_with_periods(language: str, text: str) -> None:
+    assert lint_abbreviations(text, "s1", language)
+
+
+@pytest.mark.parametrize(
     ("language", "warning"),
     [
         (
@@ -294,3 +312,14 @@ def test_measured_audio_duration_and_breath_timing() -> None:
     bad = SimpleNamespace(languages={"tr": SimpleNamespace(seconds=198.01, breaths=[breath])})
     assert rule_codes(lint_audio(episode(), bad)) == {"audio_duration", "audio_breath_timing"}
     assert rule_codes(lint_audio(episode(), bad, "en")) == {"audio_timing_missing"}
+
+
+@pytest.mark.parametrize("timing", ["a minute", "four and a half seconds", "4.5 seconds"])
+def test_hold_duration_units_and_fractions(timing: str) -> None:
+    assert lint_hold_duration(f"Hold your breath for {timing}.", "s1", "en")
+
+
+def test_hold_duration_ignores_implicit_pose_holds() -> None:
+    assert not lint_hold_duration("Hold for five seconds.", "s1", "en", allow_implied=False)
+    assert lint_hold_duration("Hold for five seconds.", "s1", "en")
+    assert lint_hold_duration("Hold your breath [pause 5 s]", "s1", "en", allow_implied=False)

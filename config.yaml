@@ -8,3 +8,36 @@ routes:
   podcast_en: gemini
   metadata: kaptan
   cekimler: gemini
+  ses: elevenlabs
+  video: gemini_video
+providers:
+  gemini:
+    base_url: https://generativelanguage.googleapis.com/v1beta
+    revision: '2026-05-20'
+    model: gemini-4-hydrogen
+    usd_per_million_input: 1.50
+    usd_per_million_output: 7.50
+  kaptan:
+    # Dağıtımındaki OpenAI uyumlu /v1 adresini ve sunucuda görünen model kimliğini yaz.
+    base_url: ""
+    model: ""
+    json_mode: json_schema
+  elevenlabs:
+    base_url: https://api.elevenlabs.io
+    model: eleven_multilingual_v2
+    output_format: mp3_44100_128
+  elevenlabs_music:
+    base_url: https://api.elevenlabs.io
+    model: music_v2_5
+    output_format: mp3_44100_128
+  local_music:
+    filename: ""
+  gemini_video:
+    base_url: https://generativelanguage.googleapis.com/v1beta
+    model: gemini-omni-1.2-flash
+    resolution: 1080p
+    usd_per_second: 0.104256
+    timeout: 300
+music: elevenlabs_music
+sleep_tail_seconds: 20
+music_gain_db: -24

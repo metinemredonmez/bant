@@ -34,7 +34,7 @@
         "(?:ağrı(?:yı)?|acıyı|rahatsızlığı|hastalığı|belirtileri)\\s+(?:kes\\w*|gider\\w*|yok\\s+e[td]\\w*|ortadan\\s+kaldır\\w*)"
       ],
       "stage_directions": ["ses efekti", "gülme sesi", "kahkaha sesi", "fısıltıyla söyle", "fısıldayarak oku", "fısıldayarak söyle", "efekt:", "fısıltı:", "kahkaha:", "gülme:"],
-      "introduction": "(?:merhaba|selam)[,!]?\\s*(?:ben|adım)\\s+{name}(?=\\W|$)",
+      "introduction": "(?:(?:merhaba|selam)[,!]?\\s+)?(?:ben|adım)\\s+{name}(?=[,.;!?…\\s]|$)",
       "safety": {
         "pregnancy": "hamile|gebeli|gebelik|gebe",
         "recent_surgery": "(?:yakın zamanda|kısa süre önce|yeni)\\b[^.!?]{0,65}\\b(?:ameliyat|operasyon|cerrahi)",
@@ -46,7 +46,8 @@
       },
       "dizziness": "(?:baş(?:ın|ınız)?\\s+dön\\w*|serseml\\w*)[^.!?]{0,80}\\b(?:dur|bırak|dön|ver)\\w*",
       "fast_breath": "kapalabhati|kapalabati|bhastrika|ateş nefesi|hızlı(?:ca)?(?:\\s+hızlı)?\\s+(?:nefes|nefeslen|al\\s+ve\\s+ver)|nefes(?:ini|i)?\\s+(?:hızlı(?:ca)?\\s+(?:al|ver)|hızlandır)",
-      "hold_instruction": "nefes\\w*[^.!?]{0,60}\\btut(?:un|arak|uyoruz|acağız|acağız|mayı|ma(?:k)?|uyor|alım)?\\b|\\btut(?:un|alım)?\\b[^.!?]{0,30}\\bnefes\\w*",
+      "hold_instruction": "nefes\\w*[^.!?]{0,60}\\btut(?:un|arak|uyoruz|acağız|mayı|ma(?:k)?|uyor|alım)?\\b|\\btut(?:un|alım)?\\b[^.!?]{0,30}\\bnefes\\w*",
+      "implied_hold": "^tut(?:un|alım)?\\b",
       "negative_hold": "tutma(?:yın|dan|mıyoruz|muyoruz|mak|malısın)?\\b|tutmayacağız|tutmayalım|tutmak yok|tutmadan|tutmana gerek yok|tutman gerekmiyor",
       "duration_words": {"bir": 1, "iki": 2, "üç": 3, "dört": 4, "beş": 5, "altı": 6, "yedi": 7, "sekiz": 8, "dokuz": 9, "on": 10, "yirmi": 20, "otuz": 30, "kırk": 40, "elli": 50, "altmış": 60, "yetmiş": 70, "seksen": 80, "doksan": 90, "yüz": 100, "bin": 1000, "yarım": 0.5, "buçuk": 0.5},
       "seconds": "saniye(?:lik|de|yi)?|sn",
@@ -65,7 +66,7 @@
         "(?:lose|shed|burn)(?:s|ing)?\\s+(?:extra\\s+)?(?:body\\s+)?(?:weight|fat)|weight\\s+loss|slimming|slims"
       ],
       "stage_directions": ["sound effect", "whisper to the microphone", "speak in a whisper", "whisper:", "laugh:", "laughs:", "giggles:", "fade in:", "sound cue:"],
-      "introduction": "(?:hi|hello|hey)[,!]?\\s*(?:i['’]m|i am|my name is)\\s+{name}(?=\\W|$)",
+      "introduction": "(?:(?:hi|hello|hey)[,!]?\\s+)?(?:i['’]m|i am|my name is)\\s+{name}(?=[,.;!?…\\s]|$)",
       "safety": {
         "pregnancy": "pregnan\\w*",
         "recent_surgery": "(?:recent\\w*|just)\\b[^.!?]{0,60}\\b(?:surgery|operation)|(?:surgery|operation)\\b[^.!?]{0,45}\\brecent\\w*",
@@ -77,7 +78,8 @@
       },
       "dizziness": "(?:dizz\\w*|light[ -]?headed\\w*)[^.!?]{0,80}\\b(?:stop|return|pause)\\b|\\b(?:stop|return|pause)\\b[^.!?]{0,80}(?:dizz\\w*|light[ -]?headed\\w*)",
       "fast_breath": "kapalabhati|kapalabati|bhastrika|breath of fire|(?:fast|rapid|quick)\\s+(?:breath(?:s|ing)?|inhale|exhale)|breath(?:e|ing)\\s+(?:rapidly|quickly|fast)",
-      "hold_instruction": "\\bhold(?:ing)?\\b[^.!?]{0,45}\\b(?:your |the )?breath\\b|\\b(?:your |the )?breath\\b[^.!?]{0,50}\\bhold\\b|(?:^|[.!?]\\s+)hold\\b",
+      "hold_instruction": "\\bhold(?:ing)?\\b[^.!?]{0,45}\\b(?:your |the )?breath\\b|\\b(?:your |the )?breath\\b[^.!?]{0,50}\\bhold\\b",
+      "implied_hold": "^hold\\b",
       "negative_hold": "(?:do not|don['’]t|never|no|without)\\s+hold(?:ing)?|no need to hold|avoid holding|skip the hold",
       "duration_words": {"zero": 0, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10, "eleven": 11, "twelve": 12, "thirteen": 13, "fourteen": 14, "fifteen": 15, "sixteen": 16, "seventeen": 17, "eighteen": 18, "nineteen": 19, "twenty": 20, "thirty": 30, "forty": 40, "fifty": 50, "sixty": 60, "seventy": 70, "eighty": 80, "ninety": 90, "hundred": 100, "thousand": 1000, "half": 0.5},
       "seconds": "seconds?|secs?",

@@ -20,7 +20,7 @@ class Settings(Model):
     providers: dict[str, dict[str, str | float | int | bool | None]] = Field(default_factory=dict)
     music: str = "mock"
     sleep_tail_seconds: int = Field(default=20, ge=0)
-    music_gain_db: float = Field(default=-24, le=0)
+    music_gain_db: float = Field(default=-24, le=-12)
 
 
 def read_yaml(path: Path) -> dict:

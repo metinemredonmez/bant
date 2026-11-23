@@ -76,7 +76,7 @@ def lint_pose_balance(plan: Plan) -> list[Violation]:
     for section in plan.sections:
         for pose in section.poses:
             if pose.side in {"left", "right"}:
-                # Tarafı ayrı sütunda tutan planlarda ad tek başına duruşu belirler.
+                # The pose name identifies the movement independently of the side.
                 key = re.sub(r"^(?:sol|sağ)\s+|\s+(?:sol|sağ)$", "", folded(pose.name_tr.strip()))
                 sides[key][pose.side] += pose.seconds
                 sections.setdefault(key, section.key)
@@ -209,7 +209,14 @@ def lint_section(
     violations.extend(lint_medical_claims(text, section, language))
     violations.extend(lint_stage_directions(text, section, language))
     violations.extend(lint_introduction(text, section, language, episode.coach.name, first=first))
-    violations.extend(lint_hold_duration(text, section, language))
+    violations.extend(
+        lint_hold_duration(
+            text,
+            section,
+            language,
+            allow_implied=episode.category == "Nefes" or bool(plan_section.breaths),
+        )
+    )
     if episode.category in _MOVEMENT:
         if first:
             violations.extend(lint_safety_intro(text, section, language))

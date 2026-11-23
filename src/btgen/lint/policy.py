@@ -52,6 +52,7 @@ class LanguagePolicy(BaseModel):
     dizziness: str
     fast_breath: str
     hold_instruction: str
+    implied_hold: str
     negative_hold: str
     duration_words: dict[str, float]
     seconds: str
