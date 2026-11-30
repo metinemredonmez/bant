@@ -64,7 +64,17 @@ class JsonLogs(logging.Formatter):
             "seviye": record.levelname,
             "mesaj": record.getMessage(),
         }
-        for key in ("response", "command", "stage"):
+        for key in (
+            "response",
+            "command",
+            "stage",
+            "section",
+            "variant",
+            "target_seconds",
+            "measured_seconds",
+            "words_per_minute",
+            "status",
+        ):
             if hasattr(record, key):
                 data[key] = getattr(record, key)
         return json.dumps(data, ensure_ascii=False)

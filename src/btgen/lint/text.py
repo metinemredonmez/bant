@@ -17,7 +17,7 @@ _EMOJI = re.compile(
 )
 _PARENTHESES = re.compile(r"\([^()\n]*\)|（[^（）\n]*）|[()（）]")
 _BRACKETS = re.compile(r"\[[^\[\]\n]*\]|[\[\]【】［］]")
-_ACRONYMS = re.compile(r"\b(?:[A-ZÇĞİÖŞÜ]{2,}|(?:[A-Za-zÇĞİÖŞÜçğıöşü]\.){2,})\b")
+_ACRONYMS = re.compile(r"(?<!\w)(?:[A-ZÇĞİÖŞÜ]{2,}|(?:[A-Za-zÇĞİÖŞÜçğıöşü]\.){2,})(?!\w)")
 _WORDS = re.compile(r"[^\W_]+(?:[’'\-][^\W_]+)*")
 _SENTENCES = re.compile(r"[^.!?…\n]+(?:[.!?…]+[”\"’']*|$|(?=\n))")
 
@@ -263,7 +263,7 @@ def _durations(language: Language) -> re.Pattern[str]:
     rules = policy().languages[language]
     alternatives = "|".join(rules.duration_words)
     number = rf"(?:{alternatives})"
-    quantity = rf"(?:\d+(?:[.,]\d+)?|{number}(?:[ -](?:and[ -]|a[ -]|ve[ -])?{number})*)"
+    quantity = rf"(?:\d+(?:[.,]\d+)?|{number}(?:[ -](?:(?:and|a|ve)[ -]){{0,2}}{number})*|a)"
     return re.compile(
         rf"(?<!\w)(?P<quantity>{quantity})(?: a)?[ -]+"
         rf"(?:(?P<minutes>{rules.minutes})|(?:{rules.seconds}))\b"
@@ -273,20 +273,28 @@ def _durations(language: Language) -> re.Pattern[str]:
 def _read_duration(quantity: str, language: Language) -> float:
     if quantity[0].isdecimal():
         return float(quantity.replace(",", "."))
+    if quantity == "a":
+        return 1
     values = policy().languages[language].duration_words
     return sum(values.get(word, 0) for word in re.split(r"[ -]+", quantity))
 
 
-def hold_intervals(text: str, language: Language) -> Iterator[tuple[float, str]]:
+def hold_intervals(
+    text: str, language: Language, *, allow_implied: bool
+) -> Iterator[tuple[float, str]]:
     rules = policy().languages[language]
     normalized = folded(text, language)
-    for match in re.finditer(r"[^\n.!?;]+[.!?;]*", normalized):
+    pattern = (
+        f"{rules.hold_instruction}|{rules.implied_hold}"
+        if allow_implied
+        else rules.hold_instruction
+    )
+    duration_text = re.sub(r"(?<=\d)\.(?=\d)", ",", normalized)
+    for match in re.finditer(r"[^\n.!?;]+[.!?;]*", duration_text):
         sentence = spoken_text(match[0], language).strip()
         clauses = re.split(r",\s+(?:sonra|then)\s+|\b(?:ve sonra|and then)\s+", sentence)
         for index, clause in enumerate(clauses):
-            if not re.search(rules.hold_instruction, clause) or re.search(
-                rules.negative_hold, clause
-            ):
+            if not re.search(pattern, clause) or re.search(rules.negative_hold, clause):
                 continue
             periods = list(_durations(language).finditer(clause))
             if periods:
@@ -294,12 +302,20 @@ def hold_intervals(text: str, language: Language) -> Iterator[tuple[float, str]]
                     value = _read_duration(period["quantity"], language)
                     yield value * (60 if period["minutes"] else 1), clause
             elif index == len(clauses) - 1:
-                pause = pause_pattern(language).match(normalized[match.end() :].lstrip())
+                pause = pause_pattern(language).match(
+                    normalized[match.end() :].lstrip()
+                ) or re.search(rf"{pause_pattern(language).pattern}\s*[.!?;]*\s*$", match[0])
                 if pause:
                     yield float(pause[1]), clause + " " + pause[0]
 
 
-def lint_hold_duration(text: str, section: str, language: Language) -> list[Violation]:
+def lint_hold_duration(
+    text: str,
+    section: str,
+    language: Language,
+    *,
+    allow_implied: bool = True,
+) -> list[Violation]:
     limit = policy().breath.maximum_hold_seconds
     return [
         Violation(
@@ -308,6 +324,6 @@ def lint_hold_duration(text: str, section: str, language: Language) -> list[Viol
             fragment=fragment,
             suggestion=f"Nefes tutuşunu {limit:g} saniyeyi geçmeyecek şekilde düzelt.",
         )
-        for seconds, fragment in hold_intervals(text, language)
+        for seconds, fragment in hold_intervals(text, language, allow_implied=allow_implied)
         if seconds > limit
     ]

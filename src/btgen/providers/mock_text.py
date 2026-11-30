@@ -46,6 +46,21 @@ class MockLLMProvider:
             section = PlanSection.model_validate(payload["section"])
             language = task[-2:]
             text = self._narration(episode, section, language)
+            if task.startswith("podcast") and episode.category != "Uyku hikâyesi":
+                if payload["first"]:
+                    welcome = (
+                        " Bu sesli bölüme hoş geldin."
+                        if language == "tr"
+                        else " Welcome to this audio episode."
+                    )
+                    opening = text.index(".") + 1
+                    text = text[:opening] + welcome + text[opening:]
+                if payload["last"]:
+                    text += (
+                        " Bir sonraki bölümde görüşürüz."
+                        if language == "tr"
+                        else " See you in the next episode."
+                    )
             result = {"key": section.key, "text": text}
         return json.dumps(result, ensure_ascii=False)
 

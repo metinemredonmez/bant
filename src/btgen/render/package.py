@@ -75,6 +75,15 @@ def write_package(
         "etiketler": metadata.tags,
         "ayar_hatirlatmalari": settings,
     }
+    info = (
+        "## 3. Bilgi satırı\n\n"
+        f"{episode.category} · {episode.subcategory} · {episode.level} · {episode.minutes:g} dk · "
+        f"Ekipman — {', '.join(plan.equipment) or 'yok'}"
+    )
+    if plan.layers:
+        info += "\n\nSes katmanları — " + ", ".join(plan.layers)
+    if media:
+        info += "\n\n" + "\n".join(f"- [{item}]({item})" for item in media)
     body = []
     if episode.defaults:
         body.append("> Seçilen varsayılanlar ve yer tutucular — " + " · ".join(episode.defaults))
@@ -83,9 +92,7 @@ def write_package(
             f"# {metadata.title_tr}",
             f"## 1. Başlık\n\n- TR — {metadata.title_tr}\n- EN — {metadata.title_en}",
             f"## 2. Kısa açıklama\n\n- TR — {metadata.description_tr}\n- EN — {metadata.description_en}",
-            "## 3. Bilgi satırı\n\n"
-            f"{episode.category} · {episode.subcategory} · {episode.level} · {episode.minutes:g} dk · "
-            f"Ekipman — {', '.join(plan.equipment) or 'yok'}",
+            info,
             f"## 4. Anlatım metni (Türkçe)\n\n{_script(plan, tr.sections, 'tr', tr_starts)}",
             f"## 5. Anlatım metni (İngilizce)\n\n{_script(plan, en.sections, 'en', en_starts)}",
             f"## 6. Video planı\n\n{_video(episode, shots, plan.music_prompt)}",
@@ -100,10 +107,6 @@ def write_package(
             + "\n".join(f"- [ ] {item}" for item in metadata.checklist),
         ]
     )
-    if plan.layers:
-        body[3] += "\n\nSes katmanları — " + ", ".join(plan.layers)
-    if media:
-        body[3] += "\n\n" + "\n".join(f"- [{item}]({item})" for item in media)
     write_text(directory / "paket.md", "\n\n".join(body) + "\n")
     write_json(directory / "youtube.json", youtube)
     return Package(files=["paket.md", "youtube.json"])
@@ -127,11 +130,11 @@ def _video(episode: Episode, shots: list[dict] | None, music: str) -> str:
     for shot in shots:
         number = shot["number"]
         status = (
-            f" · **ELLE KONTROL** — {shot['review_reason']}" if shot.get("review_reason") else ""
+            f" · **ELLE KONTROL** — {shot['manual_review']}" if shot.get("manual_review") else ""
         )
         body.append(
             f"**{number:02} · {timestamp(shot['start'])}–{timestamp(shot['end'])} · "
-            f"{shot.get('reference', '')}**{status}\n\n```text\n{shot['prompt']}\n```"
+            f"{shot.get('narration') or shot['section']}**{status}\n\n```text\n{shot['prompt']}\n```"
         )
     return "\n\n".join(body)
 

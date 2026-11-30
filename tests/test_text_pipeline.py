@@ -27,7 +27,7 @@ def test_package_is_bilingual_and_reusable(
     workspace: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     monkeypatch.chdir(workspace)
-    result = runner.invoke(app, ["run", "girdiler/ornek.yaml", "--dry-run"])
+    result = runner.invoke(app, ["run", "girdiler/ornek.yaml", "--dry-run", "--text-only"])
     assert result.exit_code == 0, result.output
     run = workspace / "runs/ornek"
     package = (run / "paket.md").read_text()
@@ -37,7 +37,9 @@ def test_package_is_bilingual_and_reusable(
     assert len(json.loads((run / "youtube.json").read_text())["etiketler"]) == 10
     assert runner.invoke(app, ["lint", "runs/ornek"]).exit_code == 0
     old_plan = (run / "plan.json").stat().st_mtime_ns
-    resumed = runner.invoke(app, ["run", "girdiler/ornek.yaml", "--dry-run", "--from", "denetim"])
+    resumed = runner.invoke(
+        app, ["run", "girdiler/ornek.yaml", "--dry-run", "--text-only", "--from", "denetim"]
+    )
     assert resumed.exit_code == 0, resumed.output
     assert "plan · önbellekten" in resumed.output
     assert "denetim · çalışıyor" in resumed.output
