@@ -116,10 +116,11 @@ Doğru yol tek araç ve uygulama başına bir ayar profilidir; aracı her uygula
 
 ## Durum (30 Kasım 2026)
 
-- **GitHub:** `metinemredonmez/bant`, herkese açık. `main` ve `gelistirme` dalları yerelde ve GitHub'da eşit; ses ve video hattı `main` dalına birleştirildi.
+- **Adlar:** klasör ve GitHub deposu `marketing-gen-app`, Python paketi ve komut `btgen`. Depo önceden `bant` adını taşıyordu.
+- **GitHub:** `metinemredonmez/marketing-gen-app`, herkese açık. `main` ve `gelistirme` dalları yerelde ve GitHub'da eşit; ses ve video hattı `main` dalına birleştirildi.
 - **Testler:** lint temiz, 55 test geçiyor, 4 canlı servis testi bilerek atlanıyor.
 - **Gerçek deneme yapılmadı.** `runs/` altında yalnızca sahte servislerle üretilmiş `ornek` klasörü var. Gerçek servislere tek bir çağrı gitmedi.
-- **Bilinen sorun:** proje klasörü yeniden adlandırıldığı için `uv run pytest` hata veriyor. Geçici çözüm `uv run python -m pytest`; kalıcı çözüm `.venv` klasörünü silip `uv sync` çalıştırmak.
+- **Klasör adı değişirse:** sanal ortam eski yola bağlı kalır ve `uv run pytest` hata verir. Çözüm: `uv venv --clear && uv sync`.
 
 ## Gerçek üretim için eksikler
 
