@@ -22,6 +22,7 @@ from btgen.stages.media import audio_issues
 from btgen.stages.text import _section_issues
 from btgen.stages.video import ReviewChoice, ShotPlan, review_rows, set_review
 from btgen.state import read_json, run_lock, run_logger, write_text
+from btgen.worker import serve
 
 console = Console()
 errors = Console(stderr=True)
@@ -256,6 +257,21 @@ def lint(
             )
         raise typer.Exit(1)
     report("Kural denetimi geçti.")
+
+
+@app.command("worker", help="Backend'den iş al, üret ve sonucu yükle.")
+@cli_errors
+def worker_command(
+    real: Annotated[
+        bool, typer.Option("--real", help="Ücret oluşturabilen gerçek servisleri kullan.")
+    ] = False,
+    once: Annotated[bool, typer.Option("--once", help="Tek iş dene ve çık.")] = False,
+) -> None:
+    workspace = Workspace.find(Path.cwd() / "config.yaml")
+    try:
+        serve(workspace, report, real=real, once=once)
+    except KeyboardInterrupt:
+        report("İşçi durduruldu.")
 
 
 @coach_app.command("list", help="Kayıtlı koçları listele.")

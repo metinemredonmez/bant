@@ -14,6 +14,15 @@ class BTError(RuntimeError):
     """Komut satırında gösterilecek hata."""
 
 
+class WorkerSettings(Model):
+    backend_url: str = ""
+    name: str = Field(default="btgen", pattern=r"^[A-Za-z0-9_-]{1,40}$")
+    poll_seconds: float = Field(default=15, ge=1, le=3600)
+    job_usd_limit: float | None = Field(default=None, gt=0)
+    daily_usd_limit: float | None = Field(default=None, gt=0)
+    estimate_usd_per_minute: float | None = Field(default=None, gt=0)
+
+
 class Settings(Model):
     default_coach: str = "deniz"
     routes: dict[str, str] = Field(default_factory=dict)
@@ -21,6 +30,7 @@ class Settings(Model):
     music: str = "mock"
     sleep_tail_seconds: int = Field(default=20, ge=0)
     music_gain_db: float = Field(default=-24, le=-12)
+    worker: WorkerSettings = Field(default_factory=WorkerSettings)
 
 
 def read_yaml(path: Path) -> dict:
@@ -147,20 +157,20 @@ def read_episode(path: Path, workspace: Workspace) -> Episode:
     coach = next((item for item in workspace.coaches if slug(item.name) == slug(coach_name)), None)
     if coach is None:
         raise BTError(f"Koç kaydı bulunamadı: {coach_name}. Koç dosyasını koclar/ altına ekle.")
-    coach = Coach.model_validate(
-        coach.model_dump()
-        | {
-            output: value.strip()
-            for output, value in (
-                ("gender", coach_input.cinsiyet),
-                ("personality", coach_input.kisilik),
-                ("focus", coach_input.odak),
-                ("voice_id", coach_input.elevenlabs_ses_kimligi),
-                ("avatar", coach_input.avatar),
-            )
-            if value and value.strip()
-        }
-    )
+    overrides: dict[str, object] = {
+        output: value.strip()
+        for output, value in (
+            ("gender", coach_input.cinsiyet),
+            ("personality", coach_input.kisilik),
+            ("focus", coach_input.odak),
+            ("voice_id", coach_input.elevenlabs_ses_kimligi),
+            ("avatar", coach_input.avatar),
+        )
+        if value and value.strip()
+    }
+    if coach_input.ses_ayarlari:
+        overrides["voice_settings"] = coach.voice_settings | coach_input.ses_ayarlari
+    coach = Coach.model_validate(coach.model_dump() | overrides)
     choices = [
         f"{label} {value}"
         for provided, label, value in (

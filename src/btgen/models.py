@@ -37,6 +37,7 @@ class CoachInput(Model):
     kisilik: str | None = None
     odak: str | None = None
     elevenlabs_ses_kimligi: str | None = None
+    ses_ayarlari: dict[str, float | bool] | None = None
     avatar: str | None = None
 
 

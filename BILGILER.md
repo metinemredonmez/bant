@@ -79,14 +79,14 @@ uv run btgen run girdiler/deneme.yaml --dry-run
 Araç Blue Therapy uygulamasına bağlı değildir ve uygulamanın içine konmaz.
 
 - **Backend, frontend, admin paneli yok.** Yalnızca terminal komutları var; sunucu, veritabanı, giriş ekranı ya da web arayüzü içermez.
-- **Otomatik yükleme yok.** Kodun konuştuğu dış servisler yalnızca Gemini (metin ve video) ve ElevenLabs (ses ve müzik). Uygulamaya ya da YouTube'a dosya gönderen kod yoktur.
+- **Otomatik yükleme henüz çalışmıyor.** Aracın uygulamadan iş alıp sesleri geri yükleyen bir işçisi var (`btgen worker`), ama uygulama tarafındaki karşılığı henüz yazılmadı. O yazılana kadar yayın elle yapılır. YouTube'a dosya gönderen kod yoktur.
 - **Yayın elle yapılır.** Akış şöyle:
   1. Bölüm tarifi yazılır.
   2. Araç dosyaları üretir.
   3. Çekimler gözden geçirilip onaylanır (`btgen review`).
   4. Bitmiş dosyalar elle YouTube'a ve uygulamanın içerik kısmına yüklenir.
 
-Üretilen bölümün uygulamaya kendiliğinden düşmesi sonradan eklenebilir; bunun için uygulamanın içerik tarafının nasıl çalıştığının (admin paneli, depolama alanı ya da YouTube) bilinmesi gerekir.
+Üretilen bölümün uygulamaya kendiliğinden düşmesi için kalan iş uygulama tarafındadır: işçinin konuşacağı backend uçları ve admin panelindeki "İçerik üret" sayfası. Sıra [SPRINT_PLANI.md](SPRINT_PLANI.md) dosyasında.
 
 ### Neden uygulamaya dahil edilmez
 
@@ -114,11 +114,12 @@ Doğru yol tek araç ve uygulama başına bir ayar profilidir; aracı her uygula
 - **Benzer bir sağlıklı yaşam uygulaması:** küçük iş; çoğunlukla prompt ve birkaç sabit metin.
 - **Farklı türde bir uygulama:** kategorilerin, denetim kurallarının ve koddaki kategoriye özel dalların yeniden yazılması gerekir.
 
-## Durum (30 Kasım 2026)
+## Durum (5 Aralık 2026)
 
 - **Adlar:** klasör ve GitHub deposu `marketing-gen-app`, Python paketi ve komut `btgen`. Depo önceden `bant` adını taşıyordu.
 - **GitHub:** `metinemredonmez/marketing-gen-app`, herkese açık. `main` ve `gelistirme` dalları yerelde ve GitHub'da eşit; ses ve video hattı `main` dalına birleştirildi.
-- **Testler:** lint temiz, 55 test geçiyor, 4 canlı servis testi bilerek atlanıyor.
+- **Testler:** lint temiz, 123 test geçiyor, 4 canlı servis testi bilerek atlanıyor.
+- **İşçi:** `btgen worker` yazıldı ve sahte backend ile test edildi. Uygulamanın backend'inde karşılığı yok; plan [SPRINT_PLANI.md](SPRINT_PLANI.md), arayüz [ISCI_SOZLESMESI.md](ISCI_SOZLESMESI.md) dosyasında.
 - **Gerçek deneme yapılmadı.** `runs/` altında yalnızca sahte servislerle üretilmiş `ornek` klasörü var. Gerçek servislere tek bir çağrı gitmedi.
 - **Klasör adı değişirse:** sanal ortam eski yola bağlı kalır ve `uv run pytest` hata verir. Çözüm: `uv venv --clear && uv sync`.
 

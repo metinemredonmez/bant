@@ -41,3 +41,12 @@ providers:
 music: elevenlabs_music
 sleep_tail_seconds: 20
 music_gain_db: -24
+worker:
+  # Uygulama backend'indeki işçi uç noktalarının kök adresi. Yerel adres dışında https zorunlu.
+  backend_url: ""
+  name: btgen
+  poll_seconds: 15
+  # --real için üçü de zorunlu. Boşsa işçi ücretli iş almaz.
+  job_usd_limit:
+  daily_usd_limit:
+  estimate_usd_per_minute:

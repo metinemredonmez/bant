@@ -12,3 +12,9 @@
 - 2026-11-23 · Kurgu Türkçe sesle çıkar. İngilizce altyazı Türkçe konuşma aralıklarına eşlenir. İki dilin müzikli ve müziksiz ses dosyaları ayrıca bulunur.
 - 2026-11-23 · Sözlük ve zaman ölçümleri otomatik denetlenir. Anatomik doğruluk, çevirinin akıcılığı, kişi benzerliği ve telifli içerik insan incelemesi gerektirir.
 - 2026-11-23 · Canlı servis testleri ayrı işaretlendi. Yerelde `.env`, Kaptan bağlantısı ve Deniz’in üretim ses kimliği ile avatarı eksik olduğu için yalnız sahte servislerle üretim doğrulandı.
+- 2026-12-05 · Uygulamaya bağlantı çekme modeliyle kuruldu: işçi backend'den iş alır, üretir, yükler. Sunucuya Python, ffmpeg ya da yeni bir giriş kapısı gerekmez. Arayüz `ISCI_SOZLESMESI.md` dosyasında, sürüm 1.
+- 2026-12-05 · İşçinin ilk sürümü yalnız anlatımlı ses üretir ve biçimi "Yalnız ses" olarak sabitler. Ses manzarası, podcast, seri ve video reddedilir.
+- 2026-12-05 · ElevenLabs adımlarının ücreti ölçülemediği için işçi dakika başına tahminle bütçe ayırır. Ölçülemeyen ücret sıfır sayılmaz. Sınırlar boşsa ücretli iş alınmaz.
+- 2026-12-05 · Sahte kip yalnız yerel backend adresiyle çalışır; yer tutucu ses yanlışlıkla gerçek sıraya yüklenmez.
+- 2026-12-05 · Koçun ses kimliği ve ses ayarları işle birlikte backend'den gelir. Karakter kartı ve anlatım kişiliği `koclar/` dosyasında kalır. İngilizce için ayrı ses kimliği bu sürümde yok.
+- 2026-12-05 · İşçi ayarları metin önbelleği anahtarına girmez; sınır ya da adres değişikliği üretilmiş metni geçersiz kılmaz.

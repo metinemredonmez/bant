@@ -53,6 +53,17 @@ uv run btgen run girdiler/ornek.yaml --real --video --max-cekim 2
 
 Gerçek sonuçlar `runs/ornek-gercek/` altında saklanır. Karşılaştırma rastgele sıralanmış A ve B paketlerini gösterir. `compare --dry-run` aynı sahte sağlayıcıyla karşılaştırma biçimini sınar. Yerel müzik için `config.yaml` içinde `music: local_music` seç ve dosyayı `providers.local_music.filename` alanında belirt. Video tahmini seçilen kliplerin yuvarlanmış üretim saniyeleriyle hesaplanır. Girdi token maliyeti bu tahminin dışındadır.
 
+## İşçi
+
+`btgen worker`, uygulama backend'inden iş alır, hattı çalıştırır, sesleri yükler ve sonucu bildirir. Arayüz [ISCI_SOZLESMESI.md](ISCI_SOZLESMESI.md) dosyasındadır. Backend tarafı henüz yazılmadığı için işçi şimdilik sahte backend ile test edilir.
+
+```sh
+uv run btgen worker --once
+uv run btgen worker --real
+```
+
+`config.yaml` içinde `worker.backend_url`, `.env` içinde `BTGEN_WORKER_TOKEN` gerekir. `--once` tek iş dener ve çıkar; seçilmezse işçi `poll_seconds` aralığıyla sırayı dinler. `--real` olmadan sağlayıcılar sahtedir ve yalnız yerel backend adresi kabul edilir. `--real` için `worker.job_usd_limit`, `worker.daily_usd_limit` ve `worker.estimate_usd_per_minute` zorunludur. Her iş `runs/is-<kimlik>/` klasöründe üretilir; kesilen iş yeniden alındığında kaldığı adımdan sürer. Harcama `runs/.isci-harcama.json` defterinde tutulur.
+
 ## Test
 
 ```sh

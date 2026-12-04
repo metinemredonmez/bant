@@ -70,7 +70,9 @@ def run(
     if select is None:
         select = text_selector(workspace, real=options.real)
     if text_key is None:
-        text_key = workspace.settings if options.real else "mock"
+        # İşçi ayarları metni etkilemez; önbellek anahtarına girmez.
+        settings = workspace.settings.model_dump(mode="json", exclude={"worker"})
+        text_key = settings if options.real else "mock"
     tasks = ["plan", "metadata"]
     if episode.has_narration:
         tasks.extend(("anlatim_tr", "anlatim_en"))

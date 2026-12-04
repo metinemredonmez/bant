@@ -142,6 +142,8 @@ Her sprint yaklaşık bir haftalık iş olarak düşünüldü. Sprint 0–4 MVP'
 
 **Bitti sayılır:** API'den oluşturulan iş, Mac'te çalışan işçi tarafından üretiliyor ve uygulamada taslak olarak görünüyor.
 
+**Durum (5 Aralık 2026):** işçi yazıldı ve sahte backend ile test edildi (altı maddenin hepsi). Arayüz [ISCI_SOZLESMESI.md](ISCI_SOZLESMESI.md) dosyasında. Gerçek backend ile deneme Sprint 1'i, ücretli üretim Sprint 0'ı bekliyor.
+
 ### Sprint 3: Admin sayfası
 
 1. "İçerik üret" sayfası: kategori, alt kategori, seviye, süre, konu, koç.
